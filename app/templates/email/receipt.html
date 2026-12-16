@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_btn.html" import button, row %}
+{% block title %}Your receipt{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 6px;font-size:24px;color:#1e3a8a;">Receipt {{ receipt_no }}</h1>
+<p style="color:#334155;">Thanks for parking with us, {{ user_name }}. Your PDF receipt is attached.</p>
+<table role="presentation" width="100%" cellspacing="0" style="font-size:14px;">
+{{ row("Parking lot", lot_name) }}{{ row("Vehicle", plate) }}{{ row("Entry", entry) }}{{ row("Exit", exit) }}
+{{ row("Parking (" ~ bd.minutes_billed ~ " min)", "Rs " ~ "%.2f"|format(bd.base)) }}
+{{ row("Peak surcharge", "Rs " ~ "%.2f"|format(bd.peak_surcharge)) }}
+{{ row("Overstay penalty", "Rs " ~ "%.2f"|format(bd.overstay_penalty)) }}
+{{ row("Pre-paid", "Rs " ~ "%.2f"|format(bd.prepaid)) }}
+{{ row("Settled at exit", "Rs " ~ "%+.2f"|format(bd.settlement)) }}
+<tr><td style="padding:12px 0;font-weight:700;">Total</td><td style="padding:12px 0;font-weight:700;color:#1e3a8a;font-size:18px;">Rs {{ total }}</td></tr>
+</table>
+{% if amount_due and amount_due > 0 %}<p style="background:#fef3c7;color:#92400e;padding:10px 14px;border-radius:10px;">Rs {{ "%.0f"|format(amount_due) }} is still due and will be collected at the gate.</p>{% endif %}
+{{ button(link, "View my bookings") }}
+{% endblock %}

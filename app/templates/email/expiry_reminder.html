@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_btn.html" import button, row %}
+{% block title %}Parking time ending soon{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 10px;font-size:24px;color:#b45309;">&#9200; Your parking time ends in {{ minutes }} min</h1>
+<p style="color:#334155;line-height:1.6;">Hi {{ user_name }}, your booking at <b>{{ lot_name }}</b> for <b>{{ plate }}</b> ends at <b>{{ end }}</b>. Extend now to avoid overstay penalties.</p>
+{{ button(link, "Extend now") }}
+{% endblock %}

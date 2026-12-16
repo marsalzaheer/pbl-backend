@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_btn.html" import button, row %}
+{% block title %}Booking confirmed{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 6px;font-size:24px;color:#1e3a8a;">Booking confirmed &#10003;</h1>
+<p style="color:#334155;margin:0 0 18px;">Hi {{ user_name }}, your slot is reserved. Show the QR code below at the gate.</p>
+<table role="presentation" width="100%" cellspacing="0" style="font-size:14px;">
+{{ row("Parking lot", lot_name) }}{{ row("Address", lot_address) }}{{ row("Slot", slot_number) }}{{ row("Vehicle", plate) }}{{ row("From", start) }}{{ row("Until", end) }}{{ row("Pre-paid", "Rs " ~ fee) }}
+</table>
+{% if qr_src %}<p style="text-align:center;margin:24px 0 6px;"><img src="{{ qr_src }}" width="190" height="190" alt="QR ticket" style="border:6px solid #e0ecff;border-radius:14px;"></p>
+<p style="text-align:center;color:#64748b;font-size:12px;margin:0;">Manual code: {{ token }}</p>{% endif %}
+<p style="color:#64748b;font-size:13px;margin-top:18px;">Free cancellation up to 60 minutes before start (100% refund). Later cancellations are refunded 80%.</p>
+{{ button(link, "Manage booking") }}
+{% endblock %}

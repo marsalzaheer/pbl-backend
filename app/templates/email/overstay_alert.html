@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_btn.html" import button %}
+{% block title %}Overstay alert{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 10px;font-size:24px;color:#be123c;">&#9888; Overstay alert</h1>
+<p style="color:#334155;line-height:1.6;">Hi {{ user_name }}, vehicle <b>{{ plate }}</b> stayed beyond the booked time ({{ end }}) at <b>{{ lot_name }}</b>. An overstay penalty of <b>Rs {{ penalty }} per hour</b> is now accruing. Please exit or extend your booking.</p>
+{{ button(link, "Open my bookings") }}
+{% endblock %}

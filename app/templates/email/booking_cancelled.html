@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_btn.html" import button, row %}
+{% block title %}Booking cancelled{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 10px;font-size:24px;color:#be123c;">{% if no_show %}Booking expired (no-show){% else %}Booking cancelled{% endif %}</h1>
+<p style="color:#334155;line-height:1.6;">Hi {{ user_name }}, your booking at <b>{{ lot_name }}</b> ({{ start }}) is no longer active.</p>
+<table role="presentation" width="100%" cellspacing="0" style="font-size:14px;">{{ row("Refund to wallet", "Rs " ~ refund) }}{% if not no_show %}{{ row("Refund rate", percent ~ "%") }}{% endif %}</table>
+{{ button(app_url ~ "/app/wallet", "View wallet") }}
+{% endblock %}

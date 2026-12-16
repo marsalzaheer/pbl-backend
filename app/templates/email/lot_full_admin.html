@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_btn.html" import button %}
+{% block title %}Lot full{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 10px;font-size:24px;color:#be123c;">&#128680; {{ lot_name }} is full</h1>
+<p style="color:#334155;line-height:1.6;">Hi {{ user_name }}, all <b>{{ total }}</b> slots at <b>{{ lot_name }}</b>{% if area %} ({{ area }}){% endif %} are currently reserved or occupied. Consider opening more slots or adjusting peak pricing.</p>
+{{ button(app_url ~ "/admin", "Open dashboard") }}
+{% endblock %}

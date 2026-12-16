@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_btn.html" import button %}
+{% block title %}A slot is available{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 10px;font-size:24px;color:#047857;">&#127881; A slot just opened up!</h1>
+<p style="color:#334155;line-height:1.6;">Hi {{ user_name }}, a <b>{{ slot_type }}</b> slot is now available at <b>{{ lot_name }}</b>. You were first in the waitlist &mdash; book it before someone else does.</p>
+{{ button(link, "Reserve now") }}
+{% endblock %}
